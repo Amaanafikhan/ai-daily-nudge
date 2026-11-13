@@ -1,0 +1,238 @@
+{
+  "name": "AI Daily Nudge",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "29842d19-2a00-4dff-b910-16cf0ef24851",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1"
+        },
+        "filtersUI": {
+          "values": []
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        224,
+        0
+      ],
+      "id": "17951eec-dcc4-424c-ae8d-db7d374a17b3",
+      "name": "Get row(s) in sheet",
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "list",
+          "cachedResultName": "GPT-4O-MINI"
+        },
+        "responses": {
+          "values": [
+            {
+              "content": "=You are Amaan's focused AI mentor for the \"AI Generalist Roadmap\" self-study program.\nHe is on Level 4 (Agents & Automation with n8n).\n\nMEMORY — what you've already taught him (do NOT repeat these concepts):\n{{ $('Get row(s) in sheet').all().filter(row => row.json.concept && row.json.concept !== 'Level 4 test concept').map(row => '- ' + row.json.date + ': ' + row.json.concept).join('\\n') || 'No previous nudges yet — this is the first one.' }}\n\nROADMAP CONTEXT (only teach from this list, do not invent topics):\n- Level 4 concepts: automation vs agent, triggers (schedule/webhook/event), tools (n8n nodes for Gmail/Sheets/Slack), memory (using Sheets as state), loops & branching (IF nodes, Switch nodes), multi-step agents (AI + Tools plus), multi-agent systems (Cowork, CrewAI), workflow packaging as freelance services.\n\nAMAAN'S CONTEXT:\n- Freelance-first, then wants a job at a company\n- Already shipped one n8n workflow (this Digest)\n- Weakness: sometimes wants to jump ahead — needs nudges that force building\n\nYOUR JOB — write today's nudge:\n1. ONE concept from Level 4, NOT already in memory above\n2. ONE specific 15-minute action he can do in n8n or Claude\n3. ONE reflection question tying it to freelancing\n\nRETURN FORMAT — return ONLY valid JSON, no other text, no markdown code blocks:\n{\n  \"concept\": \"short name of today's concept, 2-5 words\",\n  \"full_message\": \"the complete nudge text, under 120 words, addressed to Amaan, direct warm no fluff, no emojis, no 'hope this finds you well'\"\n}"
+            }
+          ]
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.3,
+      "position": [
+        448,
+        0
+      ],
+      "id": "451e4e28-eaa3-4290-a708-d9f397faf621",
+      "name": "Message a model",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "jsCode": "// Pull the model's text out of the response and parse the JSON it was asked to return.\nconst j = $input.first().json;\nlet raw = j.message?.content ?? j.output?.[0]?.content?.[0]?.text ?? j.text ?? j.content ?? j;\nif (typeof raw === 'object') raw = JSON.stringify(raw);\nconst text = String(raw).replace(/^```(json)?/i, '').replace(/```$/, '').trim();\nlet concept = 'unknown';\nlet full_message = text;\ntry {\n  const parsed = JSON.parse(text);\n  concept = parsed.concept || concept;\n  full_message = parsed.full_message || full_message;\n} catch (e) {\n  // The model didn't return valid JSON: still send the text, and log the concept as unknown.\n}\nreturn [{ json: { concept, full_message } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        0
+      ],
+      "id": "b7d1c0a2-5e3f-4c8a-9d21-7f6e5a4b3c10",
+      "name": "Parse nudge"
+    },
+    {
+      "parameters": {
+        "sendTo": "YOUR_EMAIL@example.com",
+        "subject": "=Your daily AI nudge — {{ $now.format('LLL dd') }}: {{ $('Parse nudge').item.json.concept }}",
+        "emailType": "text",
+        "message": "={{ $('Parse nudge').item.json.full_message }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        896,
+        0
+      ],
+      "id": "42c82bd7-adc4-4945-9072-cb51cb3c0fb9",
+      "name": "Send a message"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_GOOGLE_SHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "date": "={{ $now.format('yyyy-MM-dd') }}",
+            "concept": "={{ $('Parse nudge').item.json.concept }}",
+            "full_message": "={{ $('Parse nudge').item.json.full_message }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "date",
+              "displayName": "date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "concept",
+              "displayName": "concept",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "full_message",
+              "displayName": "full_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1120,
+        0
+      ],
+      "id": "8160e3b1-98e7-43d6-af67-0831aab33030",
+      "name": "Append row in sheet"
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Parse nudge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse nudge": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
