@@ -1,0 +1,302 @@
+[
+  {
+    "concept": "Automation vs agent",
+    "idea": "An automation follows fixed steps, like a train on rails. An agent chooses its next step, like a taxi driver picking a route.",
+    "task": "Write down three tasks you repeat every week. Mark each one \"fixed steps\" or \"needs a decision\".",
+    "question": "Which of the three would a small business pay you to automate first?"
+  },
+  {
+    "concept": "Triggers",
+    "idea": "Every workflow needs something to start it: a clock, a message from another app, or a person. Think of an alarm, a doorbell and a light switch.",
+    "task": "Open one of your projects and find what starts it. Write one other trigger that would also make sense.",
+    "question": "When is a doorbell better than an alarm?"
+  },
+  {
+    "concept": "Webhooks",
+    "idea": "A webhook lets one app call another the moment something happens, so you don't have to keep checking. It is a delivery person ringing your bell.",
+    "task": "Open webhook.site, copy your test address and send it a request from Python. Read what arrived.",
+    "question": "What would break if the same webhook arrived twice?"
+  },
+  {
+    "concept": "Tool calling",
+    "idea": "A model can only write text. With tool calling it asks your program to run a function, and your program sends back the result. The model orders, your code cooks.",
+    "task": "Pick one tool in your gmail-job-tracker-mcp project and explain its input and output in two sentences.",
+    "question": "What should your code check before it runs what the model asked for?"
+  },
+  {
+    "concept": "Memory in agents",
+    "idea": "A model forgets everything after each call. Your program must save what matters and send it again, like notes from yesterday's class.",
+    "task": "Open memory.csv in this repo and follow how pick_topic uses it.",
+    "question": "What is worth remembering, and what only wastes space?"
+  },
+  {
+    "concept": "Branching",
+    "idea": "A branch sends work down different paths, like a railway switch. Good branches also handle the case nobody expected.",
+    "task": "Write a Python function that sorts an email subject into interview, rejection or other. Test it with five subjects.",
+    "question": "What happens to a message that fits two groups?"
+  },
+  {
+    "concept": "Retries",
+    "idea": "Networks fail for short moments. A retry waits and tries again, waiting longer each time, like calling back a busy number.",
+    "task": "Write a function that tries a task three times and waits 1, 2 and 4 seconds between tries.",
+    "question": "Which actions are dangerous to repeat, such as a payment?"
+  },
+  {
+    "concept": "Idempotency",
+    "idea": "An idempotent action gives the same result if you run it twice. A lift button is a good example: pressing it again changes nothing.",
+    "task": "Find the lines in nudge.py that stop two nudges on the same day.",
+    "question": "Where could Menukar create the same thing twice?"
+  },
+  {
+    "concept": "Structured output",
+    "idea": "Programs need predictable data, not free text. Asking a model for JSON is like giving it a form to fill instead of a blank page.",
+    "task": "Write code that parses a JSON string and handles broken JSON without crashing.",
+    "question": "What should your app do when the form comes back wrong?"
+  },
+  {
+    "concept": "Prompt injection",
+    "idea": "Text that a model reads can contain hidden orders, such as \"ignore your instructions\". Treat outside text as data, like a letter from a stranger.",
+    "task": "List every place where one of your projects sends outside text to a model.",
+    "question": "What is the worst thing that text could make your agent do?"
+  },
+  {
+    "concept": "Tokens and cost",
+    "idea": "Models charge by tokens, which are small pieces of words. Long prompts cost money on every call, like paying for luggage by weight.",
+    "task": "Estimate the tokens in one of your prompts by dividing its characters by four. Then cut it by a third.",
+    "question": "Which sentence in your prompt does nothing?"
+  },
+  {
+    "concept": "RAG",
+    "idea": "Retrieval first finds the right pages, then gives them to the model. It is an open-book exam instead of a memory test.",
+    "task": "Take ten short notes and write a Python function that returns the two sharing the most words with a question.",
+    "question": "How would you know if the wrong page was found?"
+  },
+  {
+    "concept": "Embeddings",
+    "idea": "An embedding turns text into numbers so that similar meanings sit close together, like shops grouped by type in a market.",
+    "task": "Explain cosine similarity to a friend in three sentences, using Sanjeevini Bot as your example.",
+    "question": "When would simple keyword search be better?"
+  },
+  {
+    "concept": "Evaluating AI",
+    "idea": "You can't improve what you don't measure. A small set of questions with known answers shows whether a change helped.",
+    "task": "Write ten test inputs with expected answers for one of your AI projects.",
+    "question": "Which mistake would hurt a real user the most?"
+  },
+  {
+    "concept": "SQL JOIN",
+    "idea": "A JOIN matches rows from two tables using a shared column, like matching exam papers to students by roll number.",
+    "task": "Create a students table and a marks table in SQLite, then list every student with their marks.",
+    "question": "What happens to a student who has no marks?"
+  },
+  {
+    "concept": "SQL GROUP BY",
+    "idea": "GROUP BY puts similar rows in one box and gives one answer per box, such as sales per city.",
+    "task": "Make a small orders table and find the total for each customer. Keep only totals above 500 with HAVING.",
+    "question": "Why can't WHERE do the job of HAVING?"
+  },
+  {
+    "concept": "SQL indexes",
+    "idea": "An index is like the index of a book: finding is faster, but it must be updated on every write.",
+    "task": "Use EXPLAIN QUERY PLAN in SQLite before and after adding an index.",
+    "question": "Which column in your last project is searched most?"
+  },
+  {
+    "concept": "SQL injection",
+    "idea": "If you paste user text into a query, the user can change the query. Parameters keep the text as text.",
+    "task": "Find one query in your code and check that it uses parameters, not string joining.",
+    "question": "How would you explain this risk to a shop owner?"
+  },
+  {
+    "concept": "Transactions",
+    "idea": "A transaction makes several changes succeed or fail together. A bank transfer must never take money without giving it.",
+    "task": "In SQLite, start a transaction, change two rows, roll back, and check that nothing changed.",
+    "question": "Which steps in Menukar must happen together?"
+  },
+  {
+    "concept": "Dictionaries",
+    "idea": "A dictionary finds a value by its key almost instantly, like going straight to a locker by its number.",
+    "task": "Count how often each word appears in a paragraph, using only a dictionary.",
+    "question": "When would a list be the better choice?"
+  },
+  {
+    "concept": "Big O",
+    "idea": "Big O describes how work grows when the data grows. Reading every page of a book is slow, using the index is fast.",
+    "task": "Find duplicates in a list in two ways: with nested loops and with a set. Time both on 10,000 items.",
+    "question": "Where does your code have a loop inside a loop?"
+  },
+  {
+    "concept": "List comprehension",
+    "idea": "It builds a new list in one readable line: take each item, keep some, change them.",
+    "task": "Rewrite three normal loops from your code as comprehensions. Undo the ones that became harder to read.",
+    "question": "When does short code stop being clear code?"
+  },
+  {
+    "concept": "Generators",
+    "idea": "A generator gives one item at a time instead of loading everything, like a tap instead of a full tank.",
+    "task": "Write a generator that reads a file line by line and yields only lines with the word error.",
+    "question": "What would happen with a 5 GB file and a normal list?"
+  },
+  {
+    "concept": "Decorators",
+    "idea": "A decorator adds behaviour around a function without changing it, like a phone cover.",
+    "task": "Write a decorator that prints how long a function took. Use it on two functions.",
+    "question": "Which Django decorator have you already used?"
+  },
+  {
+    "concept": "Exceptions",
+    "idea": "Catch only the errors you can handle. Hiding every error is like taking the battery out of a smoke alarm.",
+    "task": "Find a bare except in your code and replace it with the exact error type.",
+    "question": "Who needs to know when this error happens?"
+  },
+  {
+    "concept": "Virtual environments",
+    "idea": "Each project gets its own box of packages, so two projects never fight over versions.",
+    "task": "Create a virtual environment, install one package and write requirements.txt.",
+    "question": "Could a stranger run your project today from the README alone?"
+  },
+  {
+    "concept": "Unit tests",
+    "idea": "A test is a small check that runs in seconds and warns you when a change breaks something.",
+    "task": "Write three pytest tests for one function: a normal case, an empty input and a wrong input.",
+    "question": "Which bug from last month would a test have caught?"
+  },
+  {
+    "concept": "Debugging",
+    "idea": "Good debugging is asking one question at a time, like a doctor narrowing down a cause.",
+    "task": "Put breakpoint() in a script and step through it. Look at three variables.",
+    "question": "Do you check your guess before you change the code?"
+  },
+  {
+    "concept": "Git branches",
+    "idea": "A branch is a safe copy where you can try things. The main road stays open while you build.",
+    "task": "Make a branch, change one file, open a pull request to yourself and read the difference.",
+    "question": "What would a teammate ask about your change?"
+  },
+  {
+    "concept": "Commit messages",
+    "idea": "A good message says what changed and why. It is a note to the person who fixes this next year, often you.",
+    "task": "Read your last ten messages on GitHub. Rewrite the three weakest on paper.",
+    "question": "What does your history say about you to an interviewer?"
+  },
+  {
+    "concept": "Environment variables",
+    "idea": "Keys and passwords live outside the code, like a house key that is never taped to the door.",
+    "task": "Search one project for words like key, token and password. Move anything secret to a .env file.",
+    "question": "What would you do in the first five minutes after leaking a key?"
+  },
+  {
+    "concept": "HTTP methods",
+    "idea": "GET reads, POST creates, PUT replaces, PATCH changes a part, DELETE removes. They are the verbs of the web.",
+    "task": "Call a free public API with Python and print the status code and one field.",
+    "question": "Why should a GET request never delete anything?"
+  },
+  {
+    "concept": "Status codes",
+    "idea": "200 means fine, 404 means not found, 401 means who are you, 403 means not allowed, and 500 means the server broke.",
+    "task": "Open the Network tab in your browser on any site and find three different codes.",
+    "question": "Which code should your app send for a wrong password?"
+  },
+  {
+    "concept": "Django ORM",
+    "idea": "The ORM lets you write database queries in Python. It is a translator between you and SQL.",
+    "task": "Write one ORM query and print its SQL with str(queryset.query).",
+    "question": "Could you write that SQL yourself in an interview?"
+  },
+  {
+    "concept": "The N+1 problem",
+    "idea": "One query for a list, then one more for every row, makes pages slow. It is going to the shop once per item.",
+    "task": "Read about select_related and explain in two sentences how it fixes this.",
+    "question": "How would you notice this problem on a live site?"
+  },
+  {
+    "concept": "Django migrations",
+    "idea": "A migration is a saved step that changes your database, like a recipe you can repeat on any computer.",
+    "task": "Add a field to a model, run makemigrations, and read the file before you run migrate.",
+    "question": "What is risky about removing a column on a live site?"
+  },
+  {
+    "concept": "Django middleware",
+    "idea": "Middleware sits between the visitor and your view, like security at a mall gate. Every request passes through it.",
+    "task": "Open settings.py and write one line about what each middleware does.",
+    "question": "What would you add there for every request?"
+  },
+  {
+    "concept": "CSRF protection",
+    "idea": "It stops another website from sending forms in your user's name. The hidden token proves the form came from your site.",
+    "task": "Remove the csrf_token tag from a test form, submit it and read the error. Then put it back.",
+    "question": "Why does this matter more after login?"
+  },
+  {
+    "concept": "Password hashing",
+    "idea": "A hash is one way: easy to make and very hard to reverse. A good site never knows your password.",
+    "task": "Look at how Menukar stores passwords and explain the word salt in one sentence.",
+    "question": "Why is a slow hash good here?"
+  },
+  {
+    "concept": "REST APIs",
+    "idea": "A REST API treats everything as a resource with an address, like rooms with numbers in a hotel.",
+    "task": "Design the addresses for a small library app on paper: books, members and loans.",
+    "question": "Which address would return all loans of one member?"
+  },
+  {
+    "concept": "Django REST Framework",
+    "idea": "DRF turns your models into an API. A serializer is the packer that turns objects into JSON and checks what comes in.",
+    "task": "Follow the first part of the official DRF quickstart and open one endpoint in the browser.",
+    "question": "What does a serializer check that a model does not?"
+  },
+  {
+    "concept": "Caching",
+    "idea": "A cache keeps a ready answer nearby, like keeping water on your desk instead of walking to the kitchen.",
+    "task": "Use functools.lru_cache on a slow function and time the second call.",
+    "question": "When could an old answer cause harm?"
+  },
+  {
+    "concept": "Docker",
+    "idea": "A container packs your app with everything it needs, like a tiffin box that works in any office.",
+    "task": "Read the Dockerfile in one of your projects and explain each line aloud.",
+    "question": "What problem would Docker solve for a new teammate?"
+  },
+  {
+    "concept": "Logging",
+    "idea": "Logs are the black box of your program. They tell you what happened when you were not looking.",
+    "task": "Replace three print calls with the logging module and use the levels info and error.",
+    "question": "What should never be written in a log?"
+  },
+  {
+    "concept": "Reading a stack trace",
+    "idea": "Start from the last line: it names the error. Then move up to the first file that is yours.",
+    "task": "Cause an error on purpose with two nested functions and read the trace from the bottom.",
+    "question": "Do you read the message before you paste it into an AI?"
+  },
+  {
+    "concept": "Explaining a project",
+    "idea": "Use four steps: the problem, what you built, one hard part, and the result. It is a film trailer, not the whole film.",
+    "task": "Record yourself explaining Menukar in 60 seconds. Listen once and record again.",
+    "question": "Which sentence made you sound unsure?"
+  },
+  {
+    "concept": "The STAR method",
+    "idea": "Situation, Task, Action, Result. It keeps an interview answer short and in order.",
+    "task": "Write a STAR answer about a bug you fixed. Keep it under 120 words.",
+    "question": "Does your answer say what you did, or what the team did?"
+  },
+  {
+    "concept": "Pricing freelance work",
+    "idea": "Clients pay for a result, not for hours. A saved hour every day has a price you can calculate together.",
+    "task": "Take one automation idea and work out how much time it saves a small shop in a month.",
+    "question": "What would you need to prove before they pay?"
+  },
+  {
+    "concept": "Reading other people's code",
+    "idea": "Most developer work is reading. Start from where the program begins and follow one path, like tracing one wire.",
+    "task": "Open a small Python project on GitHub and explain one file in five sentences.",
+    "question": "What did they do better than you?"
+  },
+  {
+    "concept": "Reviewing AI code",
+    "idea": "AI writes quickly, but you are responsible. Read it like code from a new teammate: what if the input is empty, huge or wrong?",
+    "task": "Take one AI-written function, find one weak point and write a test that shows it.",
+    "question": "Could you explain every line in an interview?"
+  }
+]

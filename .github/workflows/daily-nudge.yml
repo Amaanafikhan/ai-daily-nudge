@@ -1,0 +1,42 @@
+name: Daily nudge
+
+on:
+  schedule:
+    - cron: "23 2 * * *" # 7:53 AM in India
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Send another nudge even if today's was sent
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # save memory.csv
+  issues: write # post the nudge when no Gmail password is set
+
+concurrency: daily-nudge
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send today's nudge
+        env:
+          FORCE: ${{ inputs.force }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+        run: python3 nudge.py
+      - name: Save the memory
+        run: |
+          git add memory.csv
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Remember today's nudge"
+          git pull --rebase
+          git push
