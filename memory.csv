@@ -9,3 +9,8 @@ Think about it: Which of the three would a small business pay you to automate fi
 15-minute task: Open one of your projects and find what starts it. Write one other trigger that would also make sense.
 
 Think about it: When is a doorbell better than an alarm?"
+2026-12-29,Webhooks,hand,"A webhook lets one app call another the moment something happens, so you don't have to keep checking. It is a delivery person ringing your bell.
+
+15-minute task: Open webhook.site, copy your test address and send it a request from Python. Read what arrived.
+
+Think about it: What would break if the same webhook arrived twice?"
