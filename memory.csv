@@ -14,3 +14,8 @@ Think about it: When is a doorbell better than an alarm?"
 15-minute task: Open webhook.site, copy your test address and send it a request from Python. Read what arrived.
 
 Think about it: What would break if the same webhook arrived twice?"
+2026-12-30,Tool calling,hand,"A model can only write text. With tool calling it asks your program to run a function, and your program sends back the result. The model orders, your code cooks.
+
+15-minute task: Pick one tool in your gmail-job-tracker-mcp project and explain its input and output in two sentences.
+
+Think about it: What should your code check before it runs what the model asked for?"
