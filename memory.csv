@@ -19,3 +19,8 @@ Think about it: What would break if the same webhook arrived twice?"
 15-minute task: Pick one tool in your gmail-job-tracker-mcp project and explain its input and output in two sentences.
 
 Think about it: What should your code check before it runs what the model asked for?"
+2026-12-31,Memory in agents,hand,"A model forgets everything after each call. Your program must save what matters and send it again, like notes from yesterday's class.
+
+15-minute task: Open memory.csv in this repo and follow how pick_topic uses it.
+
+Think about it: What is worth remembering, and what only wastes space?"
