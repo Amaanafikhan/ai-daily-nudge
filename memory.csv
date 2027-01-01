@@ -24,3 +24,8 @@ Think about it: What should your code check before it runs what the model asked 
 15-minute task: Open memory.csv in this repo and follow how pick_topic uses it.
 
 Think about it: What is worth remembering, and what only wastes space?"
+2027-01-01,Branching,hand,"A branch sends work down different paths, like a railway switch. Good branches also handle the case nobody expected.
+
+15-minute task: Write a Python function that sorts an email subject into interview, rejection or other. Test it with five subjects.
+
+Think about it: What happens to a message that fits two groups?"
