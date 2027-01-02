@@ -29,3 +29,8 @@ Think about it: What is worth remembering, and what only wastes space?"
 15-minute task: Write a Python function that sorts an email subject into interview, rejection or other. Test it with five subjects.
 
 Think about it: What happens to a message that fits two groups?"
+2027-01-02,Retries,hand,"Networks fail for short moments. A retry waits and tries again, waiting longer each time, like calling back a busy number.
+
+15-minute task: Write a function that tries a task three times and waits 1, 2 and 4 seconds between tries.
+
+Think about it: Which actions are dangerous to repeat, such as a payment?"
